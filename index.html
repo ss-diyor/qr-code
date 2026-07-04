@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tezkor QR Kod Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-4">
+
+  <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 w-full max-w-md shadow-2xl text-center">
+    <h1 class="text-2xl font-bold mb-2 text-violet-400">QR Code Generator</h1>
+    <p class="text-slate-400 text-sm mb-6">Link yoki matnni QR kodga aylantiring</p>
+
+    <!-- Kirish maydoni -->
+    <div class="space-y-4 mb-6">
+      <input 
+        type="text" 
+        id="qrInput" 
+        placeholder="https://example.com yoki matn..." 
+        class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl focus:outline-none focus:border-violet-400 text-white"
+      />
+      <button 
+        onclick="generateQR()" 
+        class="w-full py-3 bg-violet-500 hover:bg-violet-600 font-bold rounded-xl transition shadow-lg shadow-violet-500/20 active:scale-[0.98]"
+      >
+        QR Kod Yaratish
+      </button>
+    </div>
+
+    <!-- QR Kod natijasi -->
+    <div id="qrContainer" class="hidden bg-white p-4 rounded-xl inline-block mx-auto my-4 transition-all duration-300">
+      <img id="qrImage" src="" alt="QR Code" class="mx-auto" />
+    </div>
+    
+    <p id="hintText" class="text-xs text-slate-500 hidden mt-2">Rasmni bosib turib telefoningizga yuklab olishingiz mumkin</p>
+  </div>
+
+  <script>
+    function generateQR() {
+      const inputVal = document.getElementById('qrInput').value.trim();
+      const container = document.getElementById('qrContainer');
+      const img = document.getElementById('qrImage');
+      const hint = document.getElementById('hintText');
+
+      if (!inputVal) {
+        alert("Iltimos, biror matn yoki havola kiriting!");
+        return;
+      }
+
+      // Yuklanayotgan vaqtda eski rasmni yashirib turamiz
+      container.classList.add('hidden');
+      hint.classList.add('hidden');
+
+      // api.qrserver.com bepul va ochiq xizmatidan foydalanamiz
+      const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(inputVal)}`;
+      
+      img.src = apiUrl;
+
+      // Rasm to'liq yuklangach ekranga chiqaramiz
+      img.onload = function() {
+        container.classList.remove('hidden');
+        hint.classList.remove('hidden');
+      };
+    }
+  </script>
+</body>
+</html>
